@@ -64,7 +64,8 @@ spawn('notepad', { stdio: 'ignore' }); await sleep(1500); await expectTop('mở 
 await compact(false, true); await expectTop('về giao diện đầy đủ', false)
 powershell(`${WIN32} [W]::ShowWindow($h, 3)`); await sleep(500)
 await compact(false, true); await compact(true, true); await expectTop('thu gọn từ cửa sổ phóng to', true)
-await cdp(url, 'Browser.close'); await sleep(2500); child.kill()
+// App tắt trước khi kịp trả lời
+await cdp(url, 'Browser.close').catch(() => {}); await sleep(2500); child.kill()
 ;({ child, url } = await launch())
 await compact(true, true); await expectTop('mở lại app ở chế độ thu gọn', true)
 await cdp(url, 'Page.reload'); await sleep(1500)
