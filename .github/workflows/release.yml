@@ -1,0 +1,102 @@
+name: Đóng gói và phát hành
+
+on:
+  push:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-${{ github.ref }}
+
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { os: windows-latest, target: win }
+          - { os: ubuntu-24.04, target: linux }
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - run: npm ci
+      - run: npm test
+      - name: Kiểm tra nút ghim trên Windows
+        if: matrix.target == 'win'
+        run: npx install-electron && node pin.smoke.js
+      - run: npm run dist:${{ matrix.target }}
+      - name: Đóng gói bản giả 99.0.0 để thử tự cập nhật
+        run: npm run dist:next -- ${{ matrix.target == 'win' && '--win nsis' || '--linux AppImage' }}
+
+      - name: Cài, mở và cập nhật thử trên Windows
+        if: matrix.target == 'win'
+        shell: pwsh
+        run: |
+          $setup = Get-Item release/Health-Friend-Setup-*.exe
+          Start-Process $setup.FullName -ArgumentList '/S' -Wait
+          $exe = Get-ChildItem "$env:LOCALAPPDATA/Programs" -Recurse -Filter 'Health Friend.exe' | Select-Object -First 1
+          node smoke.js $exe.FullName
+          if ($LASTEXITCODE) { exit 1 }
+          node update.smoke.js $exe.FullName "$($exe.DirectoryName)/resources/app-update.yml"
+          if ($LASTEXITCODE) { exit 1 }
+          $version = (Get-Item $exe.FullName).VersionInfo.ProductVersion
+          echo "Bản đang cài: $version"
+          if (-not $version.StartsWith('99.0.0')) { exit 1 }
+
+      - name: Cài, mở và cập nhật thử trên Ubuntu
+        if: matrix.target == 'linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y xdotool ./release/*.deb
+          xvfb-run -a node smoke.js "/opt/Health Friend/health-friend-desktop"
+          # File trong AppImage không sửa được, nên giải nén, đổi nguồn cập nhật rồi chạy với APPIMAGE trỏ tới bản sao
+          cp release/*.AppImage /tmp/health-friend.AppImage
+          (cd /tmp && ./health-friend.AppImage --appimage-extract >/dev/null)
+          APPIMAGE=/tmp/health-friend.AppImage APPIMAGE_EXTRACT_AND_RUN=1 ELECTRON_DISABLE_SANDBOX=1 xvfb-run -a \
+            node update.smoke.js /tmp/squashfs-root/health-friend-desktop /tmp/squashfs-root/resources/app-update.yml
+          cmp /tmp/health-friend.AppImage release-next/*.AppImage
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: health-friend-${{ matrix.target }}
+          path: |
+            release/*.exe
+            release/*.deb
+            release/*.AppImage
+            release/*.blockmap
+            release/latest*.yml
+          if-no-files-found: error
+
+  release:
+    if: github.ref == 'refs/heads/main'
+    needs: build
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v8
+        with:
+          path: files
+          merge-multiple: true
+      - name: Đưa bản mới lên Releases
+        run: |
+          tag="v$(jq -r .version package.json)"
+          if gh release view "$tag" >/dev/null 2>&1; then
+            echo "$tag đã phát hành, bỏ qua"
+            exit 0
+          fi
+          # Để nháp tới khi đủ file, vì app có thể đọc latest.yml bất cứ lúc nào
+          gh release create "$tag" --draft --target "$GITHUB_SHA" --title "Health Friend ${tag#v}" \
+            --notes "Windows: tải file .exe. Ubuntu, Debian: tải file .deb. Linux khác: tải file .AppImage."
+          gh release upload "$tag" files/*
+          gh release edit "$tag" --draft=false --latest

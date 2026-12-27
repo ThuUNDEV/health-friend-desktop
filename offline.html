@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="vi">
+  <meta charset="utf-8" />
+  <title>Health Friend</title>
+  <style>
+    :root { color-scheme: light dark; }
+    body { font: 16px system-ui; max-width: 26rem; margin: 25vh auto; padding: 0 1rem; text-align: center; }
+    a { display: inline-block; padding: .7rem 1.2rem; border-radius: .6rem; background: #16633f; color: #fff; text-decoration: none; }
+  </style>
+  <h1>Chưa kết nối được</h1>
+  <p>Lần mở đầu tiên cần có mạng. Hãy kiểm tra kết nối rồi thử lại.</p>
+  <a id="retry">Thử lại</a>
+  <script>document.getElementById('retry').href = new URLSearchParams(location.search).get('url')</script>
+</html>

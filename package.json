@@ -1,0 +1,63 @@
+{
+  "name": "health-friend-desktop",
+  "productName": "Health Friend",
+  "version": "1.2.0",
+  "private": true,
+  "description": "Ghi buổi tập, bữa ăn, cân nặng; tự tính calo và macro.",
+  "homepage": "https://health-friend-4569a.web.app",
+  "author": "Health Friend <noreply@health-friend-4569a.web.app>",
+  "type": "module",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "test": "node --test",
+    "dist:win": "electron-builder --win --x64 --publish never",
+    "dist:next": "electron-builder --x64 --publish never --config next.config.js",
+    "dist:linux": "electron-builder --linux --x64 --publish never"
+  },
+  "build": {
+    "appId": "app.web.health-friend-4569a",
+    "files": [
+      "main.js",
+      "login.js",
+      "update.js",
+      "preload.cjs",
+      "offline.html"
+    ],
+    "directories": {
+      "output": "release",
+      "buildResources": "build"
+    },
+    "icon": "build/icon.png",
+    "electronLanguages": [
+      "en-US",
+      "vi"
+    ],
+    "win": {
+      "target": "nsis"
+    },
+    "nsis": {
+      "artifactName": "Health-Friend-Setup-${version}.${ext}"
+    },
+    "linux": {
+      "target": [
+        "AppImage",
+        "deb"
+      ],
+      "category": "Utility",
+      "artifactName": "Health-Friend-${version}-${arch}.${ext}"
+    },
+    "publish": {
+      "provider": "github",
+      "owner": "ThuUNDEV",
+      "repo": "health-friend-desktop"
+    }
+  },
+  "devDependencies": {
+    "electron": "^45.8.2",
+    "electron-builder": "^26.18.0"
+  },
+  "dependencies": {
+    "electron-updater": "^6.8.11"
+  }
+}
