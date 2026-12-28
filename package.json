@@ -1,11 +1,11 @@
 {
   "name": "health-friend-desktop",
-  "productName": "Health Friend",
-  "version": "1.2.0",
+  "productName": "Mizuki Hub",
+  "version": "1.3.0",
   "private": true,
-  "description": "Ghi buổi tập, bữa ăn, cân nặng; tự tính calo và macro.",
+  "description": "Tập luyện, dinh dưỡng, ghi chú và trợ lý Mizuki.",
   "homepage": "https://health-friend-4569a.web.app",
-  "author": "Health Friend <noreply@health-friend-4569a.web.app>",
+  "author": "Mizuki Hub <noreply@health-friend-4569a.web.app>",
   "type": "module",
   "main": "main.js",
   "scripts": {
@@ -37,7 +37,7 @@
       "target": "nsis"
     },
     "nsis": {
-      "artifactName": "Health-Friend-Setup-${version}.${ext}"
+      "artifactName": "Mizuki-Hub-Setup-${version}.${ext}"
     },
     "linux": {
       "target": [
@@ -45,7 +45,7 @@
         "deb"
       ],
       "category": "Utility",
-      "artifactName": "Health-Friend-${version}-${arch}.${ext}"
+      "artifactName": "Mizuki-Hub-${version}-${arch}.${ext}"
     },
     "publish": {
       "provider": "github",

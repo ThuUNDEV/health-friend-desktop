@@ -22,7 +22,7 @@ export function watchUpdates(getWindow) {
     asked = version
     const options = {
       type: 'info',
-      title: 'Health Friend',
+      title: 'Mizuki Hub',
       message: `Đã có bản ${version}`,
       detail: 'App sẽ đóng rồi tự mở lại. Dữ liệu của bạn giữ nguyên.',
       buttons: ['Cập nhật ngay', 'Để sau'],

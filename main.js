@@ -10,6 +10,10 @@ const APP_URL = (!app.isPackaged && process.env.HEALTH_FRIEND_URL) || 'https://h
 const APP_ORIGIN = new URL(APP_URL).origin
 const OFFLINE_PAGE = join(import.meta.dirname, 'offline.html')
 
+// Đổi tên từ Health Friend (1.3.0) nhưng giữ thư mục dữ liệu cũ để không mất đăng nhập và cỡ cửa sổ.
+// Phải đặt trước requestSingleInstanceLock, vì khoá nằm trong thư mục này.
+app.setPath('userData', join(app.getPath('appData'), 'Health Friend'))
+
 let win
 let login
 
@@ -65,8 +69,8 @@ function createWindow() {
     height,
     minWidth,
     minHeight,
-    title: 'Health Friend',
-    backgroundColor: '#eef1ea',
+    title: 'Mizuki Hub',
+    backgroundColor: '#201633',
     webPreferences: { preload: join(import.meta.dirname, 'preload.cjs') },
   })
   if (view.maximized && !view.compact) win.maximize()

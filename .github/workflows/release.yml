@@ -38,9 +38,9 @@ jobs:
         if: matrix.target == 'win'
         shell: pwsh
         run: |
-          $setup = Get-Item release/Health-Friend-Setup-*.exe
+          $setup = Get-Item release/Mizuki-Hub-Setup-*.exe
           Start-Process $setup.FullName -ArgumentList '/S' -Wait
-          $exe = Get-ChildItem "$env:LOCALAPPDATA/Programs" -Recurse -Filter 'Health Friend.exe' | Select-Object -First 1
+          $exe = Get-ChildItem "$env:LOCALAPPDATA/Programs" -Recurse -Filter 'Mizuki Hub.exe' | Select-Object -First 1
           node smoke.js $exe.FullName
           if ($LASTEXITCODE) { exit 1 }
           node update.smoke.js $exe.FullName "$($exe.DirectoryName)/resources/app-update.yml"
@@ -54,7 +54,7 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y xdotool ./release/*.deb
-          xvfb-run -a node smoke.js "/opt/Health Friend/health-friend-desktop"
+          xvfb-run -a node smoke.js "/opt/Mizuki Hub/health-friend-desktop"
           # File trong AppImage không sửa được, nên giải nén, đổi nguồn cập nhật rồi chạy với APPIMAGE trỏ tới bản sao
           cp release/*.AppImage /tmp/health-friend.AppImage
           (cd /tmp && ./health-friend.AppImage --appimage-extract >/dev/null)
@@ -96,7 +96,7 @@ jobs:
             exit 0
           fi
           # Để nháp tới khi đủ file, vì app có thể đọc latest.yml bất cứ lúc nào
-          gh release create "$tag" --draft --target "$GITHUB_SHA" --title "Health Friend ${tag#v}" \
+          gh release create "$tag" --draft --target "$GITHUB_SHA" --title "Mizuki Hub ${tag#v}" \
             --notes "Windows: tải file .exe. Ubuntu, Debian: tải file .deb. Linux khác: tải file .AppImage."
           gh release upload "$tag" files/*
           gh release edit "$tag" --draft=false --latest

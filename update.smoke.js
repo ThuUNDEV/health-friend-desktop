@@ -29,10 +29,10 @@ writeFileSync(updateConfig, `provider: generic\nurl: http://127.0.0.1:${FEED_POR
 const pressEnter = () => {
   if (windows) {
     execFileSync('powershell', ['-NoProfile', '-Command',
-      "$s = New-Object -ComObject WScript.Shell; if ($s.AppActivate('Health Friend')) { Start-Sleep -Milliseconds 300; $s.SendKeys('{ENTER}') }"])
+      "$s = New-Object -ComObject WScript.Shell; if ($s.AppActivate('Mizuki Hub')) { Start-Sleep -Milliseconds 300; $s.SendKeys('{ENTER}') }"])
   } else {
     // Hộp thoại là cửa sổ mở sau cùng
-    const ids = execFileSync('xdotool', ['search', '--name', 'Health Friend']).toString().trim().split('\n')
+    const ids = execFileSync('xdotool', ['search', '--name', 'Mizuki Hub']).toString().trim().split('\n')
     execFileSync('xdotool', ['windowfocus', ids.at(-1), 'key', '--window', ids.at(-1), 'Return'])
   }
 }

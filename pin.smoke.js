@@ -6,7 +6,7 @@ import electron from 'electron'
 const PORT = 9334
 const PAGE = 4400
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms))
-createServer((_req, res) => res.writeHead(200, { 'Content-Type': 'text/html' }).end('<title>Health Friend</title>')).listen(PAGE, '127.0.0.1')
+createServer((_req, res) => res.writeHead(200, { 'Content-Type': 'text/html' }).end('<title>Mizuki Hub</title>')).listen(PAGE, '127.0.0.1')
 
 const powershell = (script) => execFileSync('powershell', ['-NoProfile', '-Command', script]).toString().trim()
 const WIN32 = `Add-Type @'
@@ -21,7 +21,7 @@ public class W {
   [DllImport("user32.dll")] public static extern bool ShowWindow(IntPtr h, int c);
   public static IntPtr Find() { IntPtr r = IntPtr.Zero; EnumWindows((h, l) => {
     var t = new StringBuilder(99); GetWindowText(h, t, 99); var c = new StringBuilder(99); GetClassName(h, c, 99);
-    if (IsWindowVisible(h) && t.ToString() == "Health Friend" && c.ToString().StartsWith("Chrome_WidgetWin")) { r = h; return false; } return true; }, IntPtr.Zero); return r; }
+    if (IsWindowVisible(h) && t.ToString() == "Mizuki Hub" && c.ToString().StartsWith("Chrome_WidgetWin")) { r = h; return false; } return true; }, IntPtr.Zero); return r; }
 }
 '@; $h = [W]::Find();`
 const isTopmost = () => powershell(`${WIN32} if ($h -eq 0) { 'missing' } else { [bool]([W]::GetWindowLong($h, -20) -band 8) }`)

@@ -1,6 +1,6 @@
-# Health Friend cho máy tính
+# Mizuki Hub cho máy tính
 
-App cài đặt cho Windows và Linux của [Health Friend](https://health-friend-4569a.web.app). Đây chỉ là vỏ Electron mở thẳng bản web; giao diện và tính năng nằm ở bản web và tự mới khi bản web được cập nhật. Repo này không chứa dữ liệu người dùng. Chỉ tài khoản được cấp quyền mới đọc và ghi được dữ liệu.
+App cài đặt cho Windows và Linux của [Mizuki Hub](https://health-friend-4569a.web.app) (trước đây là Health Friend). Đây chỉ là vỏ Electron mở thẳng bản web; giao diện và tính năng nằm ở bản web và tự mới khi bản web được cập nhật. Repo này không chứa dữ liệu người dùng. Chỉ tài khoản được cấp quyền mới đọc và ghi được dữ liệu.
 
 ## Cài đặt
 
@@ -17,3 +17,7 @@ App tự tải bản mới từ Releases (`update.js`) rồi hỏi trước khi 
 ## Đăng nhập
 
 Google không cho đăng nhập trong cửa sổ Electron. App mở trình duyệt mặc định tới `/?desktop-login=<cổng>&state=<mã>` của bản web; trang đó gửi Google ID token về `http://127.0.0.1:<cổng>` (`login.js`).
+
+## Đổi tên
+
+Từ 1.3.0 app tên Mizuki Hub. Thư mục dữ liệu vẫn là `Health Friend` (`app.setPath` trong `main.js`) để bản cập nhật không đăng xuất hay quên cỡ cửa sổ.

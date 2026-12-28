@@ -4,7 +4,7 @@ import { createServer } from 'node:http'
 const MAX_BODY = 16 * 1024
 const TIMEOUT = 5 * 60_000
 
-const page = (text) => `<!doctype html><html lang="vi"><meta charset="utf-8"><title>Health Friend</title>
+const page = (text) => `<!doctype html><html lang="vi"><meta charset="utf-8"><title>Mizuki Hub</title>
 <body style="font:18px system-ui;max-width:28rem;margin:20vh auto;padding:0 1rem;text-align:center"><p>${text}</p></body></html>`
 
 async function readBody(req) {
@@ -34,7 +34,7 @@ export function startLogin(appUrl, openExternal, timeout = TIMEOUT) {
         const form = new URLSearchParams(await readBody(req))
         const idToken = form.get('id_token')
         if (form.get('state') !== state || !idToken) return reply(400, 'Phiên đăng nhập không hợp lệ. Hãy bấm đăng nhập lại trong app.')
-        reply(200, 'Đã đăng nhập. Bạn đóng thẻ này và quay lại app Health Friend nhé.')
+        reply(200, 'Đã đăng nhập. Bạn đóng thẻ này và quay lại app Mizuki Hub nhé.')
         finish(() => resolve(idToken))
       } catch {
         reply(400, 'Không đọc được dữ liệu đăng nhập.')
